@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cesar Augusto | Desenvolvedor front-end</title>
+<meta name="description" content="Portfólio de Cesar Augusto, desenvolvedor front-end em São Paulo. Interfaces em React e automações com IA.">
+<meta name="theme-color" content="#EDF2FF">
+<link rel="canonical" href="https://cesar-portfolio-dev.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cesar Augusto | Desenvolvedor front-end">
+<meta property="og:description" content="Interfaces em React e automações com IA. Veja minha trajetória e meus projetos.">
+<meta property="og:url" content="https://cesar-portfolio-dev.netlify.app/">
+<meta property="og:image" content="https://cesar-portfolio-dev.netlify.app/img/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+/* Aplica o tema antes de a página aparecer, para não piscar */
+(function (r) {
+  var t; try { t = localStorage.getItem('tema'); } catch (e) {}
+  r.dataset.tema = (t === 'claro' || t === 'escuro') ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
+  r.classList.add('js');
+})(document.documentElement);
+</script>
+<script src="script.js" defer></script>
+</head>
+<body id="topo">
+<a class="pular-conteudo" href="#sobre" data-i="pular">Ir para o conteúdo</a>
+
+<!-- Desenho do dinossauro, reaproveitado na página toda -->
+<svg width="0" height="0" aria-hidden="true" class="oculto"><symbol id="dino" viewBox="0 0 400 236">
+  <g class="pata" style="transform-origin:115px 172px"><rect x="102" y="160" width="25" height="70" rx="9" fill="var(--dino2)"/></g>
+  <g class="pata b" style="transform-origin:249px 172px"><rect x="237" y="158" width="25" height="72" rx="9" fill="var(--dino2)"/></g>
+  <g class="pescoco"><path d="M8,34 C7,23 20,14 36,16 C49,18 55,27 57,40 C62,80 76,112 112,124 L132,176 L100,178 C66,156 42,118 35,50 C28,46 13,46 8,34 Z" fill="var(--dino)"/><circle cx="31" cy="28" r="4" fill="var(--olho)"/><path d="M12,38 C18,41 25,41 31,38" fill="none" stroke="var(--dino2)" stroke-width="2.5" stroke-linecap="round"/></g>
+  <path d="M82,164 C76,130 98,120 112,124 C150,110 202,112 234,136 C270,154 320,168 392,156 C340,186 290,190 252,188 C224,202 168,202 140,194 C112,188 88,182 82,164 Z" fill="var(--dino)"/>
+  <path d="M150,136 a9,7 0 1 0 1,0 M182,130 a11,8 0 1 0 1,0 M216,146 a8,6 0 1 0 1,0" fill="var(--dino2)"/>
+  <g class="pata b" style="transform-origin:131px 178px"><rect x="117" y="164" width="28" height="66" rx="10" fill="var(--dino)"/></g>
+  <g class="pata" style="transform-origin:234px 176px"><rect x="220" y="160" width="28" height="70" rx="10" fill="var(--dino)"/></g>
+</symbol></svg>
+
+<header class="topo">
+  <div class="largura topo-linha">
+    <a class="logo" href="#topo"><svg aria-hidden="true" viewBox="0 0 400 236" class="vira"><use href="#dino"/></svg>Cesar Augusto</a>
+    <nav id="menu" class="menu" aria-label="Principal" data-i-aria="navPrincipal">
+      <a href="#sobre" data-i="navSobre">Sobre</a>
+      <a href="#trajetoria" data-i="navTrajetoria">Trajetória</a>
+      <a href="#formacao" data-i="navFormacao">Formação</a>
+      <a href="#projetos" data-i="navProjetos">Projetos</a>
+      <a href="#contato" data-i="navContato">Contato</a>
+    </nav>
+    <div class="controles">
+      <button type="button" id="idioma" class="icone" aria-label="Ver em inglês" data-i-aria="trocaIdioma">EN</button>
+      <button type="button" id="tema" class="icone" aria-label="Alternar tema claro e escuro" data-i-aria="trocaTema"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="lua" d="M20.5 14.500A8.5 8.5 0 1 1 9.5 3.500a7 7 0 0 0 11 11Z"/><path class="sol" d="M12 7.500a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9ZM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.400M17.6 17.600L19 19M5 19l1.4-1.400M17.6 6.400L19 5"/></svg></button>
+      <button type="button" id="abre-menu" class="icone so-celular" aria-expanded="false" aria-controls="menu" data-i="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="inicio">
+  <div class="largura inicio-texto">
+    <h1 data-i="titulo" data-sobe>Evoluir um pouco todos os dias.</h1>
+    <p class="lide" data-i="lide">Sou o Cesar, desenvolvedor front-end em São Paulo. Crio interfaces em React e uso IA para automatizar o trabalho repetitivo.</p>
+    <div class="acoes">
+      <a class="botao cheio" href="curriculo-cesar-augusto.pdf" download data-i="curriculo">Baixar currículo</a>
+      <a class="botao" href="https://www.linkedin.com/in/cesar-augusto-do-nascimento-souza/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="botao" href="https://github.com/CesarAUG12" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="cena">
+    <svg class="estrelas" aria-hidden="true" viewBox="0 0 1280 480" preserveAspectRatio="xMidYMin slice"><circle cx="210" cy="96" r="1.5"/><circle cx="640" cy="140" r="2.2"/><circle cx="720" cy="250" r="1.6"/><circle cx="790" cy="110" r="1.5"/><circle cx="1010" cy="116" r="2"/><circle cx="1190" cy="150" r="1.6"/><circle cx="1240" cy="290" r="2"/></svg>
+    <svg class="morro longe" aria-hidden="true" viewBox="0 0 1280 300" preserveAspectRatio="none"><path d="M0,170 C180,90 330,190 520,140 C760,76 900,150 1280,60 L1280,300 L0,300 Z" fill="var(--longe)"/></svg>
+    <div class="astro"><img src="img/cesar.webp" width="976" height="976" alt="Cesar Augusto de braços cruzados, com camisa polo azul-marinho" data-i-alt="altFoto"></div>
+    <svg class="morro perto" aria-hidden="true" viewBox="0 0 1280 200" preserveAspectRatio="none"><path d="M0,96 C240,30 420,120 660,84 C860,54 1060,110 1280,74 L1280,200 L0,200 Z" fill="var(--meio)"/><path d="M0,150 C260,96 520,168 760,138 C980,112 1120,150 1280,128 L1280,200 L0,200 Z" fill="var(--chao)"/></svg>
+    <button type="button" class="dino-inicio" data-pula aria-label="Fazer o dinossauro pular" data-i-aria="pulaDino"><svg aria-hidden="true" viewBox="0 0 400 236" class="vira"><use href="#dino"/></svg></button>
+  </div>
+</section>
+
+<section id="sobre" class="largura sobre">
+  <div class="quem">
+    <div class="quem-lado">
+      <h2 data-i="sobreTitulo" data-sobe>Quem é o Cesar</h2>
+      <p class="frase" data-i="frase" data-acende>Em 2023, escrevi meu primeiro HTML no bloco de notas. Hoje desenvolvo o front-end do e-commerce e dos sistemas internos da Mérito Comercial, com IA no dia a dia.</p>
+    </div>
+    <ul class="historia">
+      <li><h3 data-i="s1t">Como comecei</h3><p data-i="s1">Aprendi HTML, CSS e JavaScript por conta própria, com cursos no YouTube e muitos projetos pequenos. No mesmo ano entrei na Business Company, onde aprendi C#, orientação a objetos e back-end. Depois, estagiei na TI do São Paulo Futebol Clube.</p></li>
+      <li><h3 data-i="s2t">O que faço hoje</h3><p data-i="s2">Na Mérito, cuido do front-end do e-commerce e das telas dos sistemas internos. Procuro entender o processo de quem vai usar antes de programar, e apoio o time de IA nas automações.</p></li>
+      <li><h3 data-i="s3t">Como trabalho</h3><p data-i="s3">Uso IA em praticamente tudo e acompanho métricas e KPIs para decidir o que melhorar. Por conta própria, também crio sites e landing pages para pequenos negócios.</p></li>
+    </ul>
+  </div>
+  <div class="habilidades">
+    <div class="grupos">
+      <h2 class="menor" data-i="habTitulo">O que eu uso, e onde usei</h2>
+      <div class="grupo"><h3 data-i="h1t">Front-end</h3><div class="fichas"><button type="button" class="ficha" data-hab="react" aria-pressed="true">React</button><button type="button" class="ficha" data-hab="js" aria-pressed="false">JavaScript</button><button type="button" class="ficha" data-hab="ts" aria-pressed="false">TypeScript</button><button type="button" class="ficha" data-hab="html" aria-pressed="false" data-i="n_html">HTML e CSS</button><button type="button" class="ficha" data-hab="ux" aria-pressed="false">UI/UX</button></div></div>
+      <div class="grupo"><h3 data-i="h2t">Back-end</h3><div class="fichas"><button type="button" class="ficha" data-hab="java" aria-pressed="false">Java</button><button type="button" class="ficha" data-hab="csharp" aria-pressed="false">C# .NET</button><button type="button" class="ficha" data-hab="node" aria-pressed="false">Node.js</button><button type="button" class="ficha" data-hab="api" aria-pressed="false" data-i="n_api">APIs REST</button><button type="button" class="ficha" data-hab="sql" aria-pressed="false" data-i="n_sql">SQL Server e MySQL</button></div></div>
+      <div class="grupo"><h3 data-i="h3t">IA e ferramentas</h3><div class="fichas"><button type="button" class="ficha" data-hab="auto" aria-pressed="false" data-i="n_auto">Automação de processos</button><button type="button" class="ficha" data-hab="claude" aria-pressed="false">Claude Code</button><button type="button" class="ficha" data-hab="gpt" aria-pressed="false">ChatGPT</button><button type="button" class="ficha" data-hab="git" aria-pressed="false" data-i="n_git">Git e GitHub</button></div></div>
+    </div>
+    <div class="prova" id="prova">
+      <div class="prova-texto" aria-live="polite"><p class="prova-nome" id="prova-nome">React</p><p id="prova-onde">Sistema interno da Mérito, sites na ConexuScript e aplicações na Business Company.</p></div>
+      <button type="button" class="prova-dino" data-pula aria-label="Fazer o dinossauro pular" data-i-aria="pulaDino"><svg aria-hidden="true" viewBox="0 0 400 236"><use href="#dino"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section id="trajetoria" class="trajetoria">
+  <svg class="onda" aria-hidden="true" viewBox="0 0 1280 46" preserveAspectRatio="none"><path d="M0,30 C160,4 300,40 520,22 C760,2 980,44 1280,12 L1280,46 L0,46 Z" fill="var(--fundo)"/></svg>
+  <div class="largura">
+    <h2 data-i="trajTitulo" data-sobe>Minha trajetória</h2>
+    <p class="apoio" data-i="trajApoio">Da fase atual até o começo. Conforme você desce, o dinossauro fica mais novo, até virar ovo.</p>
+    <div class="evolucao">
+      <div class="palco">
+        <button type="button" id="bicho" aria-label="Fazer o dinossauro pular" data-i-aria="pulaDino">
+          <svg aria-hidden="true" viewBox="0 0 430 320">
+            <path d="M22,190 C4,96 92,14 214,18 C340,20 430,92 414,196 C404,284 316,306 208,302 C104,304 36,274 22,190 Z" fill="var(--toca)"/>
+            <path d="M34,252 C110,232 320,234 398,254 C370,294 296,304 208,302 C120,304 62,286 34,252 Z" fill="var(--piso)"/>
+            <g class="dino-palco"><g class="salto"><use href="#dino" x="38" y="60" width="350" height="206"/></g></g>
+            <g class="ovo">
+              <g class="bebe"><use href="#dino" x="140" y="86" width="150" height="89"/></g>
+              <path d="M152,172 L174,190 L194,170 L215,192 L236,170 L256,190 L278,172 C280,232 252,272 215,272 C178,272 150,232 152,172 Z" fill="var(--casca)"/>
+              <circle cx="192" cy="222" r="11" fill="var(--mancha)"/><circle cx="240" cy="238" r="9" fill="var(--mancha)"/>
+              <g class="tampa"><path d="M152,173 C154,114 184,74 215,74 C246,74 276,114 278,173 L256,191 L236,171 L215,193 L194,171 L174,191 Z" fill="var(--casca)"/><circle cx="204" cy="118" r="10" fill="var(--mancha)"/><circle cx="240" cy="142" r="8" fill="var(--mancha)"/></g>
+            </g>
+          </svg>
+        </button>
+        <p class="ano" aria-hidden="true"><span id="ano">2026</span></p>
+        <p class="dica" id="dica" data-i="dicaOvo" aria-hidden="true">Toque no ovo para chocar</p>
+      </div>
+      <div class="fases">
+        <div class="linha" aria-hidden="true"><div id="linha-cheia"></div></div>
+        <article class="fase" data-ano="2026" data-escala="1">
+          <p class="data" data-i="f1d">Outubro de 2026 até hoje</p><h3>Mérito Comercial</h3><p class="cargo" data-i="f1c">Desenvolvedor Front-end Jr.</p>
+          <ul><li data-i="f1a">Desenvolvo o front-end do e-commerce, com foco em UI/UX, responsividade e conversão.</li><li data-i="f1b">Redesenhei em React o front-end do sistema interno, que usa Java no back-end.</li><li data-i="f1g">Integro APIs REST aos sistemas, cuidando da conexão e das chaves de acesso.</li><li data-i="f1e">Apoio a equipe de IA na criação de automações que agilizam o trabalho dos colaboradores.</li><li data-i="f1f">Uso IA no desenvolvimento (Claude Code) e GitHub para versionamento.</li></ul>
+        </article>
+        <article class="fase" data-ano="2026" data-escala=".78">
+          <p class="data" data-i="f2d">Junho a outubro de 2026</p><h3>ConexuScript</h3><p class="cargo" data-i="f2c">Desenvolvedor Web e IA</p>
+          <ul><li data-i="f2t1">Desenvolvi sites institucionais e landing pages com React, JavaScript e TypeScript, do planejamento à publicação.</li><li data-i="f2t2">Criei integrações com APIs e recursos de IA.</li><li data-i="f2t3">Levantei requisitos direto com os clientes e transformei as conversas em telas.</li><li data-i="f2t4">Participei da busca por novos clientes e oportunidades.</li></ul>
+        </article>
+        <article class="fase" data-ano="2025" data-escala=".58">
+          <p class="data" data-i="f3d">Julho de 2025 a julho de 2026</p><h3>São Paulo Futebol Clube</h3><p class="cargo" data-i="f3c">Estagiário de TI</p>
+          <ul><li data-i="f3t1">Atuei no setor de Riscos e Compliance, junto com a equipe de TI.</li><li data-i="f3t2">Analisei código front-end (HTML, CSS e JavaScript) e apoiei correções no portal interno.</li><li data-i="f3t3">Avaliei demandas técnicas e propus melhorias de UI/UX no portal.</li><li data-i="f3t4">Participei da implantação e da administração da PitPlay, plataforma de treinamento.</li><li data-i="f3t5">Dei suporte aos colaboradores e monitorei aplicações internas.</li></ul>
+        </article>
+        <article class="fase" data-ano="2023" data-escala=".4">
+          <p class="data" data-i="f4d">Junho de 2023 a março de 2025</p><h3>Business Company Tecnologia</h3><p class="cargo" data-i="f4c">Desenvolvedor C# .NET (Aprendiz)</p>
+          <ul><li data-i="f4t1">Desenvolvi aplicações corporativas com C# .NET no back-end e React no front-end.</li><li data-i="f4t2">Criei scrapers em C# para automatizar a coleta e o tratamento de dados.</li><li data-i="f4t3">Integrei APIs REST para exibir dados em tempo real nas aplicações.</li><li data-i="f4t4">Montei interfaces responsivas em React, com modais e buscas com filtro.</li><li data-i="f4t5">Trabalhei em equipe com Git e GitHub: branches, conflitos e code review.</li></ul>
+        </article>
+        <div class="fase" id="formacao" data-ano="2022" data-escala="0">
+          <h2 data-i="formTitulo" data-sobe>Formação acadêmica</h2>
+          <p class="data" data-i="e1d">2024 a 2026</p><h3 data-i="e1t">Análise e Desenvolvimento de Sistemas</h3><p class="cargo">Universidade São Judas Tadeu</p>
+          <p class="data afasta">2022</p><h3 data-i="e2t">Curso Plataforma PROA</h3><p class="cargo">Instituto PROA</p>
+          <p data-i="e2">Foi uma parte muito importante da minha vida. Em 100 horas de curso, trabalhei projeto profissional, raciocínio lógico e comunicação.</p>
+          <a class="elo" href="img/certificado-proa.webp" target="_blank" rel="noopener" data-i="certificado">Ver certificado</a>
+        </div>
+      </div>
+    </div>
+    <div class="cursos">
+      <h3 data-i="cursosTitulo">Cursos e certificações</h3>
+      <ul>
+        <li><strong>Rei do Código</strong><span data-i="c1">Desenvolvimento web, Solid Tech, 2026</span></li>
+        <li><strong data-i="c2t">Introdução ao Design UX/UI</strong><span>Udemy, 2025</span></li>
+        <li><strong data-i="c3t">Gestão e Qualidade de Software</strong><span>Universidade São Judas Tadeu, 2025</span></li>
+        <li><strong>React do Zero à Maestria</strong><span>Udemy, 2024</span></li>
+        <li><strong data-i="c5t">TypeScript em 7 dias</strong><span>Udemy, 2024</span></li>
+        <li><strong data-i="c6t">Introdução à IA e ao Machine Learning</strong><span>Google, 2024</span></li>
+      </ul>
+      <p data-i="ingles">Idioma: inglês intermediário</p>
+    </div>
+  </div>
+</section>
+
+<section class="janela" id="janela">
+  <svg class="onda-topo" aria-hidden="true" viewBox="0 0 1280 46" preserveAspectRatio="none"><path d="M0,0 L1280,0 L1280,24 C1080,44 860,2 640,24 C420,44 200,6 0,28 Z" fill="var(--fundo)"/></svg>
+  <div class="janela-fixa">
+    <div aria-hidden="true">
+    <svg class="plano p0" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><g class="j-estrelas" fill="#DCE6FF"><circle cx="90" cy="120" r="2"/><circle cx="240" cy="250" r="1.5"/><circle cx="380" cy="90" r="2"/><circle cx="520" cy="330" r="1.6"/><circle cx="610" cy="60" r="1.6"/><circle cx="700" cy="360" r="1.5"/><circle cx="930" cy="70" r="2"/><circle cx="985" cy="350" r="1.6"/><circle cx="1090" cy="130" r="1.5"/><circle cx="1330" cy="90" r="2"/><circle cx="1420" cy="260" r="1.6"/><circle cx="1540" cy="150" r="2"/></g><circle cx="1372" cy="250" r="82" fill="var(--j-astro)"/></svg>
+    <svg class="plano p1" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path d="M0,640 C120,560 220,600 330,540 C430,490 520,600 640,610 L1000,610 C1120,560 1200,590 1310,520 C1420,460 1500,560 1600,540 L1600,1100 L0,1100 Z" fill="var(--j-1)"/></svg>
+    <svg class="plano p2" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><g class="fumaca" fill="var(--j-1)"><circle cx="800" cy="440" r="20"/><circle cx="822" cy="412" r="26"/><circle cx="858" cy="384" r="32"/></g><path d="M470,720 C630,650 690,540 742,462 C768,474 786,456 806,466 C828,476 842,458 862,464 C914,540 980,650 1140,720 L1140,1100 L470,1100 Z" fill="var(--j-2)"/><path d="M742,462 C768,474 786,456 806,466 C828,476 842,458 862,464 L884,498 C866,492 862,528 846,524 C830,520 830,492 812,498 C796,502 796,546 778,540 C762,534 764,502 722,492 Z" fill="var(--j-lava)"/></svg>
+    <svg class="plano p3" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path d="M0,740 C200,640 360,730 560,700 C760,670 900,740 1100,696 C1300,654 1440,720 1600,680 L1600,1100 L0,1100 Z" fill="var(--j-3)"/><g><use href="#dino" x="1060" y="626" width="150" height="88" style="--dino:var(--j-4);--dino2:var(--j-4);--olho:var(--j-ceu)"/></g><g><use href="#dino" x="1240" y="645" width="86" height="51" style="--dino:var(--j-4);--dino2:var(--j-4);--olho:var(--j-ceu)"/></g><g transform="translate(1420 700) scale(0.62)"><path d="M0,0 C8,-84 -4,-147 6,-210" fill="none" stroke="var(--j-4)" stroke-width="10" stroke-linecap="round"/><path d="M6,-210 Q-29,-244 -64,-200 Q-25.5,-226 6,-210 Z M6,-210 Q-20,-224 -46,-172 Q-17,-206 6,-210 Z M6,-210 Q-11,-244 -28,-244 Q-9,-226 6,-210 Z M6,-210 Q39,-246 72,-204 Q36,-228 6,-210 Z M6,-210 Q34,-224 62,-172 Q31,-206 6,-210 Z M6,-210 Q22,-246 38,-246 Q20,-228 6,-210 Z" fill="var(--j-4)"/></g><g transform="translate(330 712) scale(0.7)"><path d="M0,0 C8,-84 -4,-147 6,-210" fill="none" stroke="var(--j-4)" stroke-width="10" stroke-linecap="round"/><path d="M6,-210 Q-29,-244 -64,-200 Q-25.5,-226 6,-210 Z M6,-210 Q-20,-224 -46,-172 Q-17,-206 6,-210 Z M6,-210 Q-11,-244 -28,-244 Q-9,-226 6,-210 Z M6,-210 Q39,-246 72,-204 Q36,-228 6,-210 Z M6,-210 Q34,-224 62,-172 Q31,-206 6,-210 Z M6,-210 Q22,-246 38,-246 Q20,-228 6,-210 Z" fill="var(--j-4)"/></g><g transform="translate(390 712) scale(0.5)"><path d="M0,0 C8,-84 -4,-147 6,-210" fill="none" stroke="var(--j-4)" stroke-width="10" stroke-linecap="round"/><path d="M6,-210 Q-29,-244 -64,-200 Q-25.5,-226 6,-210 Z M6,-210 Q-20,-224 -46,-172 Q-17,-206 6,-210 Z M6,-210 Q-11,-244 -28,-244 Q-9,-226 6,-210 Z M6,-210 Q39,-246 72,-204 Q36,-228 6,-210 Z M6,-210 Q34,-224 62,-172 Q31,-206 6,-210 Z M6,-210 Q22,-246 38,-246 Q20,-228 6,-210 Z" fill="var(--j-4)"/></g></svg>
+    <svg class="plano p4" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path d="M0,800 C260,730 480,820 760,792 C1040,764 1300,830 1600,776 L1600,1100 L0,1100 Z" fill="var(--j-4)"/><g class="j-dino"><g transform="translate(1550 0) scale(-1 1)"><use href="#dino" x="560" y="559" width="430" height="254" style="--dino:var(--j-5);--dino2:var(--j-5);--olho:var(--j-ceu)"/></g></g></svg>
+    <svg class="plano p5" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path d="M0,870 C300,836 620,886 900,862 C1180,840 1380,880 1600,850 L1600,1100 L0,1100 Z" fill="var(--j-5)"/><g transform="translate(140 880) scale(1.7)"><path d="M0,0 C8,-84 -4,-147 6,-210" fill="none" stroke="var(--j-5)" stroke-width="10" stroke-linecap="round"/><path d="M6,-210 Q-29,-244 -64,-200 Q-25.5,-226 6,-210 Z M6,-210 Q-20,-224 -46,-172 Q-17,-206 6,-210 Z M6,-210 Q-11,-244 -28,-244 Q-9,-226 6,-210 Z M6,-210 Q39,-246 72,-204 Q36,-228 6,-210 Z M6,-210 Q34,-224 62,-172 Q31,-206 6,-210 Z M6,-210 Q22,-246 38,-246 Q20,-228 6,-210 Z" fill="var(--j-5)"/></g><g transform="translate(1490 870) scale(1.9)"><path d="M0,0 C8,-84 -4,-147 6,-210" fill="none" stroke="var(--j-5)" stroke-width="10" stroke-linecap="round"/><path d="M6,-210 Q-29,-244 -64,-200 Q-25.5,-226 6,-210 Z M6,-210 Q-20,-224 -46,-172 Q-17,-206 6,-210 Z M6,-210 Q-11,-244 -28,-244 Q-9,-226 6,-210 Z M6,-210 Q39,-246 72,-204 Q36,-228 6,-210 Z M6,-210 Q34,-224 62,-172 Q31,-206 6,-210 Z M6,-210 Q22,-246 38,-246 Q20,-228 6,-210 Z" fill="var(--j-5)"/></g><g transform="translate(300 884) scale(1.1)" fill="var(--j-5)"><path transform="rotate(-66)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(-40)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(-15)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(12)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(38)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(64)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/></g><g transform="translate(610 880) scale(0.8)" fill="var(--j-5)"><path transform="rotate(-66)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(-40)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(-15)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(12)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(38)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(64)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/></g><g transform="translate(965 872) scale(1)" fill="var(--j-5)"><path transform="rotate(-66)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(-40)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(-15)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(12)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(38)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(64)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/></g><g transform="translate(1290 876) scale(1.2)" fill="var(--j-5)"><path transform="rotate(-66)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(-40)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(-15)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(12)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(38)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/><path transform="rotate(64)" d="M-3,0 C-16,-30 -10,-60 0,-84 C10,-60 16,-30 3,0 Z"/></g></svg>
+    <svg class="voa" viewBox="-60 -20 260 90"><g fill="var(--j-4)"><path d="M0,0 C-14,-16 -34,-18 -52,-6 C-36,-8 -20,-2 -8,10 L0,20 L8,10 C20,-2 36,-8 52,-6 C34,-18 14,-16 0,0 Z M-2,2 L-14,-8 L4,-4 Z"/><g transform="translate(110 40) scale(.6)"><path d="M0,0 C-14,-16 -34,-18 -52,-6 C-36,-8 -20,-2 -8,10 L0,20 L8,10 C20,-2 36,-8 52,-6 C34,-18 14,-16 0,0 Z M-2,2 L-14,-8 L4,-4 Z"/></g></g></svg>
+    </div>
+    <p class="janela-frase" data-i="janela">Todo grande projeto começa dentro de um ovo.</p>
+  </div>
+</section>
+
+<section id="projetos" class="projetos">
+  <svg class="onda" aria-hidden="true" viewBox="0 0 1280 46" preserveAspectRatio="none"><path d="M0,14 C220,48 420,0 640,20 C880,42 1040,4 1280,28 L1280,46 L0,46 Z" fill="var(--chao)"/></svg>
+  <div class="largura projetos-topo">
+    <div><h2 data-i="projTitulo" data-sobe>Projetos que estão no ar</h2><p class="apoio" data-i="projApoio">Segure e arraste para o lado.</p></div>
+    <div class="setas">
+      <button type="button" id="volta" class="seta" aria-label="Projeto anterior" data-i-aria="anterior"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="vai" class="seta" aria-label="Próximo projeto" data-i-aria="proximo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div id="fila" class="fila" tabindex="0" role="region" aria-label="Projetos" data-i-aria="navProjetos">
+    <article class="cartao largo"><div class="capa"><img src="img/merito.webp" width="1264" height="790" loading="lazy" draggable="false" alt="Página inicial da loja Mérito Comercial" data-i-alt="p1alt"></div><div class="info"><h3>Mérito Comercial</h3><p data-i="p1">E-commerce de bombas de água e equipamentos, na plataforma Linx Commerce. Trabalho no front-end da home e de outras páginas, com foco em usabilidade, celular e conversão.</p><p class="tec">HTML, CSS, JavaScript, UI/UX</p><p class="elos"><a class="elo" href="https://www.meritocomercial.com.br/" target="_blank" rel="noopener" data-i="visitaLoja">Visitar a loja</a></p></div></article>
+    <article class="cartao"><div class="capa"><img src="img/fluxo.webp" width="1280" height="790" loading="lazy" draggable="false" alt="Tela de entrada do Fluxo Finance" data-i-alt="p2alt"></div><div class="info"><h3>Fluxo Finance</h3><p data-i="p2">Aplicativo de controle financeiro que criei para organizar as minhas próprias contas. Tem login e banco de dados, então funciona em qualquer aparelho.</p><p class="tec">HTML, CSS, JavaScript, Supabase</p><p class="elos"><a class="elo" href="https://fluxo-finance.netlify.app/" target="_blank" rel="noopener" data-i="abreApp">Abrir o aplicativo</a></p></div></article>
+    <article class="cartao"><div class="capa"><img src="img/pet.webp" width="1264" height="790" loading="lazy" draggable="false" alt="Página inicial do site Estação Pet Chic" data-i-alt="p3alt"></div><div class="info"><h3>Estação Pet Chic</h3><p data-i="p3">Site de um pet shop de banho e tosa. A ideia do trem vem do nome da loja, e o agendamento é feito direto pelo WhatsApp.</p><p class="tec">HTML, CSS, JavaScript</p><p class="elos"><a class="elo" href="https://estacaopetchic.com.br/" target="_blank" rel="noopener" data-i="visitaSite">Visitar o site</a></p></div></article>
+    <article class="cartao"><div class="capa"><img src="img/ita.webp" width="1264" height="790" loading="lazy" draggable="false" alt="Página inicial do site Ita Mudanças" data-i-alt="p4alt"></div><div class="info"><h3>Ita Mudanças</h3><p data-i="p4">Site de uma empresa de mudanças. Apresenta os serviços e a frota, e leva o cliente ao pedido de orçamento.</p><p class="tec">HTML, CSS, JavaScript</p><p class="elos"><a class="elo" href="https://itamudanca.com.br/" target="_blank" rel="noopener" data-i="visitaSite">Visitar o site</a><a class="elo" href="https://github.com/CesarAUG12/ITA-Mudanca" target="_blank" rel="noopener" data-i="codigo">Ver código</a></p></div></article>
+    <article class="cartao"><div class="capa"><img src="img/sorteio.webp" width="1280" height="790" loading="lazy" draggable="false" alt="Tela inicial do Sorteio FC, com os modos futebol e videogame" data-i-alt="p5alt"></div><div class="info"><h3>Sorteio FC</h3><p data-i="p5">Sorteador de times para a pelada com os amigos ou para o campeonato de FIFA. Chega de discutir quem escolhe primeiro.</p><p class="tec">HTML, CSS, JavaScript</p><p class="elos"><a class="elo" href="https://sorteio-fc.netlify.app/" target="_blank" rel="noopener" data-i="sorteia">Sortear times</a><a class="elo" href="https://github.com/CesarAUG12/Sorteio-FC" target="_blank" rel="noopener" data-i="codigo">Ver código</a></p></div></article>
+    <article class="cartao"><div class="capa"><img src="img/travel.webp" width="1264" height="790" loading="lazy" draggable="false" alt="Página inicial do DreamTravel" data-i-alt="p6alt"></div><div class="info"><h3>DreamTravel</h3><p data-i="p6">Site fictício de viagens, com destinos, hotéis e passagens. Foi feito para praticar layout e responsividade.</p><p class="tec">HTML, CSS, JavaScript</p><p class="elos"><a class="elo" href="https://dream-travel-cesar.netlify.app/" target="_blank" rel="noopener" data-i="visitaSite">Visitar o site</a><a class="elo" href="https://github.com/CesarAUG12/DreamTravel" target="_blank" rel="noopener" data-i="codigo">Ver código</a></p></div></article>
+  </div>
+  <div class="largura andamento"><p class="posicao" aria-live="polite"><span id="posicao">1 / 6</span></p><div class="barra" aria-hidden="true"><div id="barra-cheia"></div></div></div>
+
+  <div class="largura repos">
+    <h3 data-i="reposTitulo">Mais código no GitHub</h3>
+    <ul>
+      <li><a href="https://github.com/CesarAUG12/MoviesLib" target="_blank" rel="noopener"><strong>MoviesLib</strong><span data-i="r1">Busca de filmes e detalhes de cada título</span><em>React</em></a></li>
+      <li><a href="https://github.com/CesarAUG12/Projeto-USJT-Agendamento-Hospitalar" target="_blank" rel="noopener"><strong data-i="r2t">Agendamento hospitalar</strong><span data-i="r2">Projeto da faculdade para criar e guardar consultas</span><em>Java</em></a></li>
+      <li><a href="https://github.com/CesarAUG12/Api-Cadastro" target="_blank" rel="noopener"><strong data-i="r3t">API de cadastro</strong><span data-i="r3">API com banco de dados e uma interface própria</span><em>Node.js, Express, MongoDB</em></a></li>
+      <li><a href="https://github.com/CesarAUG12/crud-users" target="_blank" rel="noopener"><strong data-i="r4t">Gestão de usuários</strong><span data-i="r4">Criar, listar, editar e excluir usuários</span><em>TypeScript</em></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer id="contato" class="rodape">
+  <div class="familia" aria-hidden="true">
+    <svg viewBox="0 0 40 52"><path d="M3,32 C4,14 12,2 20,2 C28,2 36,14 37,32 C37,44 30,51 20,51 C10,51 3,44 3,32 Z" fill="var(--casca)"/><circle cx="14" cy="24" r="4" fill="var(--mancha)"/><circle cx="26" cy="35" r="5" fill="var(--mancha)"/></svg>
+    <svg viewBox="0 0 400 236" class="vira"><use href="#dino"/></svg>
+    <svg viewBox="0 0 400 236" class="vira"><use href="#dino"/></svg>
+    <svg viewBox="0 0 400 236" class="vira"><use href="#dino"/></svg>
+  </div>
+  <div class="largura">
+    <div class="rodape-linha">
+      <div class="convite"><h2 data-i="contatoTitulo" data-sobe>Vamos conversar?</h2><p data-i="contatoTexto">Escolha o canal que preferir.</p></div>
+      <ul class="canais">
+      <li><a href="mailto:cansouza1208@gmail.com"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.500l8.5 6 8.5-6"/></svg><span><strong data-i="email">E-mail</strong><span>cansouza1208@gmail.com</span></span></a></li>
+      <li><a href="https://wa.me/5511959227297" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8.2 8.2 0 1 1 8.3 19z"/><path d="M9 10.500c.6 2 2.2 3.6 4.3 4.2"/></svg><span><strong>WhatsApp</strong><span>(11) 95922-7297</span></span></a></li>
+      <li><a href="https://www.linkedin.com/in/cesar-augusto-do-nascimento-souza/" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.8-7 8-7s7.4 2.6 8 7"/></svg><span><strong>LinkedIn</strong><span>cesar-augusto-do-nascimento-souza</span></span></a></li>
+      <li><a href="https://github.com/CesarAUG12" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.500l-3 15"/></svg><span><strong>GitHub</strong><span>CesarAUG12</span></span></a></li>
+      </ul>
+    </div>
+    <div class="fim">
+      <p>Cesar Augusto, São Paulo, 2026</p>
+      <nav class="rodape-links" aria-label="Rodapé" data-i-aria="navRodape"><a href="#sobre" data-i="navSobre">Sobre</a><a href="#trajetoria" data-i="navTrajetoria">Trajetória</a><a href="#formacao" data-i="navFormacao">Formação</a><a href="#projetos" data-i="navProjetos">Projetos</a><a href="curriculo-cesar-augusto.pdf" download data-i="curriculoCurto">Currículo</a><a href="#topo" data-i="voltaTopo">Voltar ao topo</a></nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
