@@ -17,8 +17,7 @@ const INGLES = {
   s3t: 'How I work', s3: 'I use AI in practically everything and follow metrics and KPIs to decide what to improve. On my own, I also build websites and landing pages for small businesses.',
   h1t: 'Front end', h2t: 'Back end', h3t: 'AI and tools', habTitulo: 'What I use, and where I’ve used it',
   n_html: 'HTML and CSS', n_sql: 'SQL Server and MySQL', n_auto: 'Process automation', n_api: 'REST APIs', n_git: 'Git and GitHub',
-  trajTitulo: 'My career so far', trajApoio: 'From today back to the beginning. As you scroll, the dinosaur gets younger, until it becomes an egg.',
-  dicaOvo: 'Tap the egg to hatch it',
+  trajTitulo: 'My career so far', trajApoio: 'From today back to the beginning. Each phase has its own dinosaur, and the older the phase, the smaller the species, all the way to the egg.',
   f1d: 'October 2026 to present', f1c: 'Junior Front-end Developer',
   f1a: 'I develop the front end of the online store, focusing on UI/UX, responsiveness and conversion.',
   f1b: 'I redesigned the front end of the internal system in React, with Java on the back end.',
@@ -79,6 +78,16 @@ const ONDE = {
   claude: ['No dia a dia de desenvolvimento na Mérito e nos meus projetos.', 'In my daily development work at Mérito and in my own projects.'],
   gpt: ['Como apoio no dia a dia de trabalho.', 'As support in my daily work.'],
   git: ['Versionamento e trabalho em equipe na Mérito e na Business Company.', 'Version control and teamwork at Mérito and Business Company.']
+};
+
+/* Dinossauro de cada fase da trajetória: [português, inglês] */
+const ESPECIES = {
+  rex: ['Tiranossauro rex', 'Tyrannosaurus rex'],
+  trice: ['Tricerátops', 'Triceratops'],
+  stygi: ['Stygimoloch', 'Stygimoloch'],
+  raptor: ['Velociraptor', 'Velociraptor'],
+  ovo: ['Toque para chocar', 'Tap to hatch'],
+  compy: ['Compsognato', 'Compsognathus']
 };
 
 const raiz = document.documentElement;
@@ -154,6 +163,7 @@ function mostraHabilidade(ficha, anima = true) {
   const chave = ficha.dataset.hab;
   todos('.ficha').forEach((f) => f.setAttribute('aria-pressed', f === ficha));
   um('#prova-nome').textContent = ficha.textContent;
+  um('#prova-bicho').setAttribute('href', '#d-' + ficha.closest('.grupo').dataset.bicho);
   um('#prova-onde').textContent = ONDE[chave][idioma === 'en' ? 1 : 0];
   if (!anima || calmo.matches) return;
   um('.prova-texto').animate([{ opacity: 0, transform: 'translateX(18px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
@@ -218,9 +228,18 @@ function anda(tempo) {
 }
 
 const palco = um('.palco'), bicho = um('#bicho');
+const especies = todos('.esp', palco);
+let naTela = 0; // qual espécie está no palco agora
+function mostraEspecie() {
+  const k = especies[naTela].dataset.k;
+  const nome = ESPECIES[k === 'ovo' && palco.classList.contains('chocou') ? 'compy' : k][idioma === 'en' ? 1 : 0];
+  if (um('#especie').textContent !== nome) um('#especie').textContent = nome;
+  bicho.setAttribute('aria-label', (idioma === 'en' ? INGLES : PORTUGUES)[k === 'ovo' ? 'chocaOvo' : 'pulaDino']);
+}
 bicho.addEventListener('click', () => {
-  if (!palco.classList.contains('virou-ovo')) return pula(um('.salto'));
+  if (!palco.classList.contains('virou-ovo')) return pula(um('.salto', especies[naTela]));
   palco.classList.toggle('chocou');
+  mostraEspecie();
 });
 document.addEventListener('pointermove', (e) => {
   if (calmo.matches || e.pointerType === 'touch') return;
@@ -263,17 +282,20 @@ function desenha() {
     let i = 0;
     while (i < pontos.length - 1 && pontos[i + 1] < mira) i++;
     const resto = i < pontos.length - 1 ? limita((mira - pontos[i]) / (pontos[i + 1] - pontos[i]), 0, 1) : 0;
-    const passo = limita((resto - .45) / .5, 0, 1);
-    const daqui = +fases[i].dataset.escala, dali = i < fases.length - 1 ? +fases[i + 1].dataset.escala : 0;
-    const vaiVirar = dali === 0 && daqui > 0;
-    const tam = daqui === 0 ? .3 : vaiVirar ? daqui - (daqui - .3) * passo : daqui + (dali - daqui) * passo;
-    const vivo = daqui === 0 ? 0 : vaiVirar ? 1 - limita((passo - .5) * 2, 0, 1) : 1;
-    palco.style.setProperty('--tam', tam.toFixed(3));
-    palco.style.setProperty('--vivo', vivo.toFixed(3));
-    const ovo = vivo < .5;
+    let passo = limita((resto - .4) / .5, 0, 1);
+    passo = calmo.matches ? Math.round(passo) : passo * passo * (3 - 2 * passo);
+    // Um dinossauro sai pela esquerda enquanto o próximo entra pela direita
+    especies.forEach((el, n) => {
+      const d = limita(n - i - passo, -1, 1);
+      el.style.transform = el.dataset.k === 'ovo'
+        ? `translateX(${(d * 440).toFixed(1)}px) translate(215px, 178px) rotate(${(d * 200).toFixed(1)}deg) translate(-215px, -178px)`
+        : `translateX(${(d * 440).toFixed(1)}px)`;
+    });
+    naTela = passo > .5 ? i + 1 : i;
+    const ovo = especies[naTela].dataset.k === 'ovo';
     palco.classList.toggle('virou-ovo', ovo);
-    bicho.setAttribute('aria-label', (idioma === 'en' ? INGLES : PORTUGUES)[ovo ? 'chocaOvo' : 'pulaDino']);
     if (!ovo) palco.classList.remove('chocou');
+    mostraEspecie();
     mostraAno((passo > .5 && i < fases.length - 1 ? fases[i + 1] : fases[i]).dataset.ano);
   }
 
