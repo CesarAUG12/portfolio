@@ -11,18 +11,18 @@ const INGLES = {
   curriculo: 'Download résumé (in Portuguese)', curriculoCurto: 'Résumé (in Portuguese)',
   altFoto: 'Cesar Augusto with arms crossed, wearing a navy polo shirt',
   sobreTitulo: 'Who Cesar is',
-  frase: 'In 2023, I wrote my first HTML in Notepad. Today I develop the front end of Mérito Comercial’s online store and internal systems, with AI in my daily work.',
+  frase: 'In 2023, I wrote my first HTML in Notepad. Today I develop the front end of Mérito Comercial’s online store and internal systems.',
   s1t: 'How I started', s1: 'I taught myself HTML, CSS and JavaScript with YouTube courses and lots of small projects. That same year I joined Business Company, where I learned C#, object-oriented programming and back-end development. Later, I was an IT intern at São Paulo Futebol Clube.',
-  s2t: 'What I do today', s2: 'At Mérito, I take care of the front end of the online store and the screens of our internal systems. I try to understand the process of the people who will use them before I code, and I support the AI team with automations.',
-  s3t: 'How I work', s3: 'I use AI in practically everything and follow metrics and KPIs to decide what to improve. On my own, I also build websites and landing pages for small businesses.',
+  s2t: 'What I do today', s2: 'At Mérito, I work on two fronts. In Marketing, I take care of the online store’s front end, focusing on usability and conversion. In the AI and development team, I work on internal systems, processes and integrations with APIs and new technologies.',
+  s3t: 'How I work', s3: 'I think about the architecture, the security and the people who will use it before I code. I use AI to move faster, but the decisions and the code review are mine. I follow metrics and KPIs to know what to improve. On my own, I also build websites and landing pages for small businesses.',
   h1t: 'Front end', h2t: 'Back end', h3t: 'AI and tools', habTitulo: 'What I use, and where I’ve used it',
   n_html: 'HTML and CSS', n_sql: 'SQL Server and MySQL', n_auto: 'Process automation', n_api: 'REST APIs', n_git: 'Git and GitHub',
   trajTitulo: 'My career so far', trajApoio: 'From today back to the beginning. Each phase has its own dinosaur, and the older the phase, the smaller the species, all the way to the egg.',
-  f1d: 'October 2026 to present', f1c: 'Junior Front-end Developer',
-  f1a: 'I develop the front end of the online store, focusing on UI/UX, responsiveness and conversion.',
+  f1d: 'October 2026 to present', f1c: 'Junior Front-end Developer, in Marketing and AI',
+  f1a: 'In Marketing, I develop the online store’s front end, focusing on UI/UX, responsiveness and conversion.',
   f1b: 'I redesigned the front end of the internal system in React, with Java on the back end.',
   f1g: 'I integrate REST APIs into our systems, handling connections and access keys.',
-  f1e: 'I support the AI team in building automations that speed up my colleagues’ work.',
+  f1e: 'In the AI and development team, I help create automations and integrations that speed up my colleagues’ work.',
   f1f: 'I use AI for development (Claude Code) and GitHub for version control.',
   f2d: 'June to October 2026', f2c: 'Web and AI Developer',
   f2t1: 'I built company websites and landing pages with React, JavaScript and TypeScript, from planning to launch.',
@@ -57,7 +57,7 @@ const INGLES = {
   visitaLoja: 'Visit the store', abreApp: 'Open the app', visitaSite: 'Visit the website', sorteia: 'Pick teams', codigo: 'View code',
   reposTitulo: 'More code on GitHub', r1: 'Search for movies and see their details', r2t: 'Hospital scheduling', r2: 'College project to create and store appointments',
   r3t: 'Registration API', r3: 'API with a database and its own interface', r4t: 'User management', r4: 'Create, list, edit and delete users',
-  janela: 'Every big project starts inside an egg.',
+  janela: 'No dinosaur was born a giant.',
   contatoTitulo: 'Let’s talk?', contatoTexto: 'Pick the channel you prefer.', email: 'Email', voltaTopo: 'Back to top',
   tituloPagina: 'Cesar Augusto | Front-end developer'
 };
@@ -87,7 +87,14 @@ const ESPECIES = {
   stygi: ['Stygimoloch', 'Stygimoloch'],
   raptor: ['Velociraptor', 'Velociraptor'],
   ovo: ['Toque para chocar', 'Tap to hatch'],
-  compy: ['Compsognato', 'Compsognathus']
+  compy: ['Compsognato', 'Compsognathus'],
+  stego: ['Estegossauro', 'Stegosaurus'],
+  anky: ['Anquilossauro', 'Ankylosaurus'],
+  carno: ['Carnotauro', 'Carnotaurus'],
+  teri: ['Terizinossauro', 'Therizinosaurus'],
+  spino: ['Espinossauro', 'Spinosaurus'],
+  quetz: ['Quetzalcoatlus', 'Quetzalcoatlus'],
+  dino: ['Braquiossauro', 'Brachiosaurus']
 };
 
 const raiz = document.documentElement;
@@ -121,6 +128,7 @@ function mudaIdioma(novo) {
   preparaTitulos();
   preparaFrase();
   mostraHabilidade(um('.ficha[aria-pressed="true"]'), false);
+  nomeiaBotoes();
   pedeQuadro();
 }
 um('#idioma').addEventListener('click', () => {
@@ -165,6 +173,7 @@ function mostraHabilidade(ficha, anima = true) {
   um('#prova-nome').textContent = ficha.textContent;
   um('#prova-bicho').setAttribute('href', '#d-' + ficha.closest('.grupo').dataset.bicho);
   um('#prova-onde').textContent = ONDE[chave][idioma === 'en' ? 1 : 0];
+  nomeiaBotoes();
   if (!anima || calmo.matches) return;
   um('.prova-texto').animate([{ opacity: 0, transform: 'translateX(18px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
   anda(500);
@@ -218,6 +227,51 @@ todos('[data-pula]').forEach((b) => {
 // No rodapé, cada um da família pula quando o mouse passa
 todos('.familia svg').forEach((s) => s.addEventListener('pointerenter', () => pula(s)));
 
+/* Nome da espécie: ao passar o mouse, ao tocar ou ao chegar pelo teclado */
+const COM_NOME = '[data-pula], .familia svg, .braquio, .plano use, .quetzal';
+const etiqueta = um('#nome-dino');
+let some, toque = false;
+function nomeDe(el) {
+  const uso = el.matches('use') ? el : um('use', el);
+  const especie = uso && ESPECIES[uso.getAttribute('href').replace(/^#(d-)?/, '')];
+  return especie ? especie[idioma === 'en' ? 1 : 0] : '';
+}
+function mostraNome(el) {
+  const nome = nomeDe(el);
+  if (!nome) return;
+  clearTimeout(some);
+  etiqueta.textContent = nome;
+  const r = (um('svg', el) || el).getBoundingClientRect(), l = etiqueta.offsetWidth, a = etiqueta.offsetHeight;
+  // No braquiossauro da foto, a etiqueta fica sobre a cabeça, para não cobrir o rosto
+  const meio = el.matches('.braquio') ? r.right + 30 - l / 2 : r.left + r.width / 2;
+  const topo = r.top - a - 8;
+  etiqueta.style.translate = `${limita(meio - l / 2, 10, raiz.clientWidth - l - 10).toFixed(0)}px ${(topo < 70 ? r.bottom + 8 : topo).toFixed(0)}px`;
+  etiqueta.classList.add('aparece');
+}
+function escondeNome() { clearTimeout(some); etiqueta.classList.remove('aparece'); }
+function nomeiaBotoes() {
+  todos('[data-pula]').forEach((b) => b.setAttribute('aria-label', `${nomeDe(b)}: ${(idioma === 'en' ? INGLES : PORTUGUES).pulaDino}`));
+}
+document.addEventListener('pointerdown', (e) => { toque = e.pointerType !== 'mouse'; }, true);
+document.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const el = e.target.closest(COM_NOME);
+  if (el) mostraNome(el); else escondeNome();
+});
+document.documentElement.addEventListener('pointerleave', escondeNome);
+document.addEventListener('click', (e) => {
+  if (!toque) return;
+  const el = e.target.closest(COM_NOME);
+  if (!el) return escondeNome();
+  mostraNome(el);
+  some = setTimeout(escondeNome, 2200);
+});
+document.addEventListener('focusin', (e) => {
+  if (e.target.matches('[data-pula]:focus-visible')) mostraNome(e.target);
+});
+document.addEventListener('focusout', escondeNome);
+addEventListener('scroll', escondeNome, { passive: true });
+
 // Faz as patas andarem por um instante
 let parou;
 function anda(tempo) {
@@ -247,6 +301,7 @@ document.addEventListener('pointermove', (e) => {
 }, { passive: true });
 
 /* ---------- Tudo o que acompanha a rolagem ---------- */
+const barraFixa = matchMedia('(max-width: 900px) and (min-height: 500px)'); // no celular, o menu fica sempre à vista
 const topo = um('.topo'), inicio = um('.inicio'), frase = um('.frase'), fases = todos('.fase'), caixaFases = um('.fases');
 const linhaCheia = um('#linha-cheia'), ano = um('#ano'), rodape = um('.rodape'), familia = um('.familia'), janela = um('#janela');
 let suave = scrollY, ultimo = scrollY, quadro = 0;
@@ -315,7 +370,7 @@ function pedeQuadro() { if (!quadro) quadro = requestAnimationFrame(desenha); }
 addEventListener('scroll', () => {
   const desce = scrollY > ultimo;
   if (Math.abs(scrollY - ultimo) > 6) {
-    const some = desce && scrollY > 200 && !menu.classList.contains('aberto');
+    const some = !barraFixa.matches && desce && scrollY > 200 && !menu.classList.contains('aberto');
     topo.classList.toggle('some', some);
     raiz.classList.toggle('topo-visivel', !some);
     ultimo = scrollY;
